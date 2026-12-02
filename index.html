@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#21164d">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>ממלכת המילים ✨</title>
+<style>
+:root{--ink:#24194c;--purple:#6b4de6;--pink:#ff78b7;--gold:#ffd45a;--mint:#75e4c1;--sky:#9ddcff;--paper:#fffaf2}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--ink);font-family:"Arial","Noto Sans Hebrew",sans-serif;background:radial-gradient(circle at 15% 15%,#5845a9 0 2px,transparent 3px),radial-gradient(circle at 80% 25%,#fff4a8 0 2px,transparent 3px),linear-gradient(145deg,#17113e,#34216d 55%,#623b9c);background-size:130px 130px,170px 170px,auto}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1050px;margin:auto;padding:18px 18px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;color:white;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}.logo{font-size:38px;filter:drop-shadow(0 5px 5px #0004)}h1{font-size:clamp(23px,4vw,34px);margin:0}.tag{color:#e5dfff;font-size:13px;margin-top:3px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#ffffff20;border:1px solid #ffffff30;color:white;border-radius:999px;padding:9px 13px;font-weight:bold;white-space:nowrap}
+main{background:#fffaf2;border:4px solid #ffffff55;border-radius:28px;box-shadow:0 18px 55px #100a2e80;overflow:hidden;min-height:640px}
+.topline{height:9px;background:linear-gradient(90deg,var(--pink),var(--gold),var(--mint),var(--sky),#a98cff)}
+.screen{padding:clamp(18px,4vw,34px)}
+.hero{text-align:center;padding:12px 10px 24px}.hero .mascot{font-size:76px;filter:drop-shadow(0 7px 4px #d7b5ff)}.hero h2{font-size:clamp(25px,5vw,39px);margin:5px 0 8px}.hero p{color:#675c80;margin:0 auto;max-width:600px;line-height:1.6}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-top:20px}
+.level{position:relative;min-height:148px;border-radius:22px;padding:15px 10px;background:linear-gradient(145deg,#fff,#f2eaff);border:2px solid #e4d8ff;box-shadow:0 5px 0 #d9c9f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--ink);transition:.18s}
+.level:not(:disabled):hover{transform:translateY(-4px);box-shadow:0 9px 0 #d9c9f5}.level:disabled{opacity:.48;filter:grayscale(.5);cursor:not-allowed}.level .num{font-size:12px;color:#786a99;font-weight:bold}.level .emoji{font-size:36px}.level .name{font-weight:bold}.stars{color:#e9a900;letter-spacing:2px;min-height:20px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.primary,.secondary,.soft{border-radius:999px;padding:13px 22px;font-weight:bold;box-shadow:0 4px 0 #0002;transition:.15s}.primary{background:linear-gradient(120deg,#7959ed,#a45de8);color:white}.primary:hover{transform:translateY(-2px)}.secondary{background:#ffe18a;color:#513600}.soft{background:#eee8ff;color:#493b75}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.section-title h2{margin:0;font-size:clamp(22px,4vw,30px)}.back{background:#eee8ff;color:#493b75;border-radius:999px;padding:9px 14px;font-weight:bold}
+.progress{height:11px;border-radius:99px;background:#e9e2f4;overflow:hidden;margin:10px 0 20px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#7c5bea,#f47eb7);transition:width .3s}
+.lesson-card{background:linear-gradient(145deg,#f6f0ff,#fff);border:2px solid #e6dcff;border-radius:25px;padding:clamp(18px,4vw,30px);text-align:center;min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stage-label{font-size:13px;font-weight:bold;color:#8069b5;background:#eee7ff;padding:7px 13px;border-radius:99px}
+.instruction{font-size:18px;color:#675c80;margin:15px 0 8px}.word{font-size:clamp(38px,9vw,64px);font-weight:800;letter-spacing:1px;margin:8px 0 15px;color:#33215f}
+.word.hidden-word{color:#b8aecb;letter-spacing:8px}
+.big-btn{width:74px;height:74px;border-radius:50%;background:linear-gradient(145deg,#ff8fc4,#ed5b9e);color:white;font-size:31px;box-shadow:0 7px 0 #c94382;margin:10px}.big-btn:active{transform:translateY(4px);box-shadow:0 3px 0 #c94382}
+.hint{font-size:14px;color:#857a9d;min-height:20px;margin-top:8px}
+.answer{width:min(100%,430px);font-size:28px;text-align:center;padding:14px;border:2px solid #d9c9f5;border-radius:16px;background:white;outline:none;direction:rtl}.answer:focus{border-color:#8565e8;box-shadow:0 0 0 4px #8565e822}
+.feedback{min-height:36px;font-size:18px;font-weight:bold;margin-top:14px}.good{color:#14966f}.bad{color:#c04c70}
+.word-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.small{font-size:13px;color:#8b809f;line-height:1.5}.hidden{display:none!important}
+.reward{text-align:center;padding:20px}.reward .burst{font-size:78px;animation:pop .65s ease-in-out infinite alternate}.reward h2{font-size:34px;margin:8px}.reward p{color:#675c80;line-height:1.6}
+@keyframes pop{from{transform:scale(.9) rotate(-5deg)}to{transform:scale(1.12) rotate(5deg)}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 1.7s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+footer{text-align:center;color:#d9cff7;font-size:12px;padding:16px 8px}
+.parent{margin-top:24px;border-top:1px dashed #d9c9f5;padding-top:16px}.parent summary{cursor:pointer;font-weight:bold;color:#69568e}.parent textarea{width:100%;min-height:120px;border:1px solid #d9c9f5;border-radius:12px;padding:12px;direction:rtl;margin-top:10px}.parent input{padding:10px;border:1px solid #d9c9f5;border-radius:10px;max-width:100%}
+@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.stats{width:100%}.pill{font-size:13px}.screen{padding:17px}main{min-height:580px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">🦄</div><div><h1>ממלכת המילים</h1><div class="tag">כל מילה היא הרפתקה ✨</div></div></div>
+ <div class="stats"><button class="pill" id="installBtn" type="button">📲 התקנה במכשיר</button><div class="pill">💎 <span id="diamonds">0</span> יהלומים</div><div class="pill">🔥 רצף: <span id="streak">0</span></div></div>
+</header>
+<main><div class="topline"></div><div id="home" class="screen">
+ <div class="hero"><div class="mascot">🧚‍♀️</div><h2>ברוכה הבאה לממלכת המילים!</h2><p>בכל אי מחכות לך מילים חדשות. מקשיבים, קוראים וכותבים — וכל הצלחה מקרבת אותך לאוצר הבא!</p></div>
+ <div class="map" id="map"></div>
+ <div class="actions"><button class="primary" id="continueBtn">✨ ממשיכים בהרפתקה</button><button class="soft" id="resetBtn">איפוס התקדמות</button></div>
+ <details class="parent"><summary>⚙️ אזור מבוגרים – ניהול רשימות</summary><p class="small">אפשר להדביק רשימות חדשות. כל שורה היא מילה; המשחק יחלק אותן אוטומטית לקבוצות של 5. הרשימות הנוכחיות יישמרו כברירת מחדל במכשיר הזה.</p><textarea id="wordInput" placeholder="מילה ראשונה&#10;מילה שנייה&#10;מילה שלישית"></textarea><div class="actions"><button class="primary" id="saveWords">שמירת רשימות חדשות</button><button class="soft" id="restoreWords">שחזור הרשימות המקוריות</button></div><p class="small">הערה: התקדמות נשמרת בדפדפן ובמכשיר שבו משחקים.</p></details>
+ </div>
+ <div id="play" class="screen hidden">
+  <div class="section-title"><h2 id="levelTitle">אי 1</h2><button class="back" id="backHome">← למפה</button></div>
+  <div class="small" id="stepText">מילה 1 מתוך 5 · שלב 1 מתוך 3</div><div class="progress"><div id="progressBar"></div></div>
+  <div class="lesson-card">
+   <span class="stage-label" id="modeLabel">שלב 1 · מקשיבים</span>
+   <div class="instruction" id="instruction">הקשיבי למילה. אפשר לשמוע שוב!</div>
+   <div class="word" id="wordDisplay"></div>
+   <button class="big-btn" id="speakBtn" aria-label="השמעת המילה">🔊</button>
+   <div id="writeArea" class="hidden"><input id="answer" class="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="כתבי כאן את המילה"><div class="small">אין צורך להוסיף ניקוד 😊</div></div>
+   <div id="readArea" class="hidden"><button class="secondary" id="recordBtn">🎙️ לחצי ודברי</button><div class="small" id="speechStatus">אפשר גם לבקש ממבוגר לאשר את הקריאה.</div><button class="soft" id="adultCorrect">קראתי נכון ✓</button></div>
+   <div class="feedback" id="feedback"></div>
+   <div class="word-actions"><button class="primary hidden" id="checkBtn">בדיקה</button><button class="secondary hidden" id="nextBtn">המשך ←</button><button class="soft hidden" id="revealBtn">הצגת המילה</button></div>
+   <div class="hint" id="hint"></div>
+  </div>
+ </div>
+ <div id="result" class="screen hidden"></div>
+</main>
+<footer>🌙 משחק קטן, צעדים גדולים. כל ניסיון הוא התקדמות.</footer>
+</div><div id="confetti" class="confetti"></div>
+<script>
+const vocalized = {
+ "לפעמים":"לִפְעָמִים","פתאום":"פִּתְאוֹם","במיוחד":"בִּמְיֻחָד","כמובן":"כַּמּוּבָן","למרות":"לַמְרוֹת",
+ "עדיין":"עֲדַיִן","כמעט":"כִּמְעַט","באמת":"בֶּאֱמֶת","כדאי":"כְּדַאי","אולי":"אוּלַי",
+ "כותרת":"כּוֹתֶרֶת","פסקה":"פִּסְקָה","משפט":"מִשְׁפָּט","תשובה":"תְּשׁוּבָה","שאלה":"שְׁאֵלָה",
+ "משמעות":"מַשְׁמָעוּת","הסבר":"הֶסְבֵּר","דוגמה":"דֻּגְמָה","מידע":"מֵידָע","סיפור":"סִפּוּר",
+ "התרגשות":"הִתְרַגְּשׁוּת","התלבטות":"הִתְלַבְּטוּת","התנהגות":"הִתְנַהֲגוּת","התקדמות":"הִתְקַדְּמוּת",
+ "התבוננות":"הִתְבּוֹנְנוּת","הזדמנות":"הִזְדַּמְּנוּת","התייחסות":"הִתְיַחֲסוּת","השתתפות":"הִשְׁתַּתְּפוּת",
+ "התארגנות":"הִתְאַרְגְּנוּת","התלהבות":"הִתְלַהֲבוּת","אפשר":"אֶפְשָׁר","אי אפשר":"אִי אֶפְשָׁר",
+ "צריך":"צָרִיךְ","בשביל":"בִּשְׁבִיל","אפילו":"אֲפִילוּ","לעומת":"לְעֻמַּת","מצויין":"מְצֻיָּן",
+ "מעניין":"מְעַנְיֵן","מפני":"מִפְּנֵי"
+};
+const originalLists = [
+ ["לפעמים","פתאום","במיוחד","כמובן","למרות","עדיין","כמעט","באמת","כדאי","אולי"],
+ ["כותרת","פסקה","משפט","תשובה","שאלה","משמעות","הסבר","דוגמה","מידע","סיפור"],
+ ["התרגשות","התלבטות","התנהגות","התקדמות","התבוננות","הזדמנות","התייחסות","השתתפות","התארגנות","התלהבות"],
+ ["אפשר","אי אפשר","צריך","בשביל","אפילו","לעומת","למרות","מצויין","מעניין","מפני"]
+];
+const $=id=>document.getElementById(id);
+let lists=load("mm_lists",originalLists), words=lists.flat(), diamonds=load("mm_diamonds",0), streak=load("mm_streak",0), progress=load("mm_progress",{}), currentLevel=0, mode=0, wordIndex=0, currentWord="", recognition=null, recognized=false, attempts=0, sessionCorrect=0, sessionTotal=0, awaiting=false;
+function load(k,d){try{let v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(){localStorage.setItem("mm_lists",JSON.stringify(lists));localStorage.setItem("mm_diamonds",JSON.stringify(diamonds));localStorage.setItem("mm_streak",JSON.stringify(streak));localStorage.setItem("mm_progress",JSON.stringify(progress));}
+function groups(){let a=words;let out=[];for(let i=0;i<a.length;i+=5)out.push(a.slice(i,i+5));return out}
+function levelScore(i){return progress[i]?.stars||0}
+function renderStats(){$("diamonds").textContent=diamonds;$("streak").textContent=streak}
+function renderMap(){let g=groups();$("map").innerHTML="";g.forEach((a,i)=>{let b=document.createElement("button");b.className="level";b.disabled=i>0&&!progress[i-1]?.passed;b.innerHTML=`<span class="num">אי ${i+1}</span><span class="emoji">${["🏝️","🌸","🍄","🏰","🌈","🪄","🌺","💎"][i%8]}</span><span class="name">אי ${i+1}</span><span class="stars">${"★".repeat(levelScore(i))}${"☆".repeat(3-levelScore(i))}</span><span class="small">${a.length} מילים</span>`;b.onclick=()=>startLevel(i);$("map").appendChild(b)})}
+function show(id){["home","play","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function startLevel(i){currentLevel=i;mode=0;wordIndex=0;sessionCorrect=0;sessionTotal=0;show("play");startWord()}
+function startWord(){let g=groups();if(wordIndex>=g[currentLevel].length){if(mode<2){mode++;wordIndex=0;startWord();return}finishLevel();return}
+ currentWord=g[currentLevel][wordIndex];attempts=0;recognized=false;awaiting=false;
+ $("levelTitle").textContent=`אי ${currentLevel+1}`;$("stepText").textContent=`מילה ${wordIndex+1} מתוך ${g[currentLevel].length} · שלב ${mode+1} מתוך 3`;
+ $("progressBar").style.width=`${((mode*g[currentLevel].length+wordIndex)/(3*g[currentLevel].length))*100}%`;
+ $("modeLabel").textContent=["שלב 1 · מקשיבים","שלב 2 · קוראים בקול","שלב 3 · כותבים"][mode];
+ $("instruction").textContent=["הקשיבי למילה. אפשר לשמוע שוב!","קראי את המילה בקול. קחי את הזמן שלך.","הקשיבי למילה וכתבי אותה בלי ניקוד."][mode];
+ $("wordDisplay").textContent=mode===2?"❓":(vocalized[currentWord]||currentWord);$("wordDisplay").classList.toggle("hidden-word",mode===2);
+ $("speakBtn").classList.toggle("hidden",mode===1);$("writeArea").classList.toggle("hidden",mode!==2);$("readArea").classList.toggle("hidden",mode!==1);
+ $("checkBtn").classList.toggle("hidden",mode!==2);$("nextBtn").classList.toggle("hidden",mode!==0);$("nextBtn").textContent=mode===0?"שמעתי, ממשיכים ←":"המשך ←";$("revealBtn").classList.add("hidden");
+ $("feedback").textContent="";$("feedback").className="feedback";$("hint").textContent="";
+ $("answer").value="";$("speechStatus").textContent="אפשר גם לבקש ממבוגר לאשר את הקריאה.";
+ if(mode===0||mode===2)setTimeout(()=>speak(currentWord),450);
+}
+function speak(word){if(!("speechSynthesis"in window)){ $("hint").textContent="הדפדפן הזה לא תומך בהקראה. אפשר להמשיך עם עזרה של מבוגר.";return}
+ speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(vocalized[word]||word);u.lang="he-IL";u.rate=.78;u.pitch=1.18;
+ let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang?.toLowerCase().startsWith("he")&&/female|woman|girl|עברית/i.test(x.name))||voices.find(x=>x.lang?.toLowerCase().startsWith("he"));if(v)u.voice=v;speechSynthesis.speak(u)}
+$("speakBtn").onclick=()=>speak(currentWord);
+function normalize(s){return s.normalize("NFKC").replace(/[\u0591-\u05C7]/g,"").replace(/[\s־\-״"'.,!?]/g,"").trim()}
+function success(message){$("feedback").textContent=message;$("feedback").className="feedback good";$("nextBtn").classList.remove("hidden");$("checkBtn").classList.add("hidden");$("revealBtn").classList.add("hidden");sessionCorrect++;sessionTotal++;streak++;diamonds+=2;if(streak%3===0){diamonds+=5;burst();$("hint").textContent="🔥 שלוש הצלחות ברצף! קיבלת 5 יהלומי בונוס!";}save();renderStats()}
+function failure(message){$("feedback").textContent=message;$("feedback").className="feedback bad";sessionTotal++;streak=0;diamonds+=1;save();renderStats();$("revealBtn").classList.remove("hidden");$("nextBtn").classList.remove("hidden");$("checkBtn").classList.add("hidden")}
+$("checkBtn").onclick=()=>{let val=$("answer").value;if(!val.trim()){$("feedback").textContent="כתבי את המילה ואז נבדוק יחד.";return}
+ if(normalize(val)===normalize(currentWord))success("איזו אלופה! כתבת נכון! ⭐");else failure("כמעט! המילה הנכונה היא: "+currentWord+". נלמד ממנה ונמשיך.");};
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("checkBtn").classList.contains("hidden"))$("checkBtn").click()});
+$("nextBtn").onclick=()=>{wordIndex++;startWord()};
+$("revealBtn").onclick=()=>{$("wordDisplay").textContent=currentWord;$("wordDisplay").classList.remove("hidden-word");$("hint").textContent="בואי נסתכל עליה וננסה לזכור לפעם הבאה."};
+$("adultCorrect").onclick=()=>{if(awaiting)return;awaiting=true;success("כל הכבוד על הקריאה! ⭐");$("speechStatus").textContent="הקריאה סומנה כהצלחה.";};
+$("recordBtn").onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("speechStatus").textContent="זיהוי דיבור אינו זמין בדפדפן הזה. בקשי ממבוגר להאזין וללחוץ על 'קראתי נכון'.";return}
+ try{recognition=new SR();recognition.lang="he-IL";recognition.interimResults=false;recognition.maxAlternatives=3;$("speechStatus").textContent="מקשיבה...";recognition.onresult=e=>{let said=e.results[0][0].transcript;let ok=[...e.results[0]].some(x=>normalize(x.transcript)===normalize(currentWord));if(ok){success("שמעתי נכון! כל הכבוד! ⭐");$("speechStatus").textContent="זיהיתי: "+said}else{$("speechStatus").textContent="שמעתי: "+said+". אם קראת נכון, אפשר לבקש ממבוגר לאשר.";}};recognition.onerror=()=>{$("speechStatus").textContent="לא הצלחתי לזהות הפעם. נסי שוב או בקשי ממבוגר להאזין.";};recognition.start()}catch(e){$("speechStatus").textContent="זיהוי הקול לא הופעל. אפשר להשתמש באישור של מבוגר."}};
+function finishLevel(){let pct=sessionTotal?Math.round(sessionCorrect/sessionTotal*100):0;let stars=pct>=100?3:pct>=85?2:pct>=50?1:0;let passed=pct>=70;let old=progress[currentLevel]||{};progress[currentLevel]={stars:Math.max(old.stars||0,stars),passed:old.passed||passed,best:Math.max(old.best||0,pct)};if(passed){diamonds+=10;burst()}save();renderStats();$("result").innerHTML=`<div class="reward"><div class="burst">${passed?"🏆":"🌱"}</div><h2>${passed?"איזו הרפתקה נהדרת!":"כל הכבוד על הניסיון!"}</h2><p>הצלחת ב־<b>${pct}%</b> מהתרגולים בשלב הזה.<br>${stars?"קיבלת "+("⭐".repeat(stars)):"הפעם עוד לא קיבלת כוכב."}<br>${passed?"פתחת את הדרך לאי הבא! קיבלת 10 יהלומים.":"כדי לפתוח את האי הבא צריך 70%. אפשר לחזור ולתרגל שוב."}</p><div class="actions"><button class="primary" id="again">🔁 משחקים שוב</button><button class="secondary" id="mapBtn">🗺️ למפה</button></div><p class="small">הציון הוא על התרגול במשחק הזה בלבד. טעויות הן חלק מהלמידה!</p></div>`;show("result");$("again").onclick=()=>startLevel(currentLevel);$("mapBtn").onclick=()=>{show("home");renderMap()}}
+function burst(){let c=$("confetti");for(let i=0;i<45;i++){let el=document.createElement("i");el.style.left=Math.random()*100+"%";el.style.background=["#ff70ae","#ffd45a","#72dfbf","#9bdcff","#a88cff"][i%5];el.style.animationDelay=Math.random()*.35+"s";c.appendChild(el);setTimeout(()=>el.remove(),2300)}}
+$("backHome").onclick=()=>{speechSynthesis?.cancel?.();show("home");renderMap()};
+$("continueBtn").onclick=()=>{let g=groups(),i=g.findIndex((_,n)=>n===0||!progress[n-1]?.passed);startLevel(Math.max(0,i))};
+$("resetBtn").onclick=()=>{if(confirm("לאפס את כל הכוכבים, היהלומים וההתקדמות?")){progress={};diamonds=0;streak=0;save();renderStats();renderMap()}};
+$("saveWords").onclick=()=>{let a=$("wordInput").value.split(/\n|,/).map(x=>x.trim()).filter(Boolean);if(!a.length){alert("הוסיפי לפחות מילה אחת.");return}if(!confirm("שמירת רשימות חדשות תחליף את רשימות המילים הנוכחיות ותאפס את התקדמות השלבים. להמשיך?"))return;words=a;lists=[];for(let i=0;i<a.length;i+=10)lists.push(a.slice(i,i+10));progress={};save();renderMap();$("wordInput").value="";alert("הרשימות נשמרו!")}
+$("restoreWords").onclick=()=>{if(confirm("לשחזר את 40 המילים המקוריות?")){lists=originalLists;words=lists.flat();progress={};save();renderMap();alert("הרשימות המקוריות שוחזרו.")}};
+
+let deferredInstallPrompt = null;
+const installButton = $("installBtn");
+function isIOSDevice(){ return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream; }
+function isStandalone(){ return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; }
+function refreshInstallButton(){
+  if(isStandalone()){ installButton.textContent="✅ המשחק מותקן"; installButton.disabled=true; return; }
+  installButton.disabled=false;
+  installButton.textContent=deferredInstallPrompt ? "📲 התקנה במכשיר" : "📲 איך מתקינים?";
+}
+window.addEventListener("beforeinstallprompt", (event)=>{
+  event.preventDefault();
+  deferredInstallPrompt=event;
+  refreshInstallButton();
+});
+window.addEventListener("appinstalled", ()=>{
+  deferredInstallPrompt=null;
+  refreshInstallButton();
+  $("hint") && ($("hint").textContent="ממלכת המילים הותקנה במכשיר! ✨");
+});
+installButton.addEventListener("click", async ()=>{
+  if(isStandalone()) return;
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    try { await deferredInstallPrompt.userChoice; } catch(e) {}
+    deferredInstallPrompt=null;
+    refreshInstallButton();
+    return;
+  }
+  if(isIOSDevice()){
+    alert("כדי להתקין באייפון או באייפד:\\n1. פתחי את המשחק ב-Safari.\\n2. לחצי על כפתור השיתוף.\\n3. בחרי 'הוספה למסך הבית' (Add to Home Screen).\\n4. לחצי 'הוספה'.");
+  } else {
+    alert("כדי להתקין את המשחק:\\n• ב-Chrome או Edge: פתחי את תפריט ⋮ וחפשי 'התקנת ממלכת המילים' או 'Install app'.\\n• אם אפשרות ההתקנה לא מופיעה, ודאי שכל קובצי המשחק הועלו לאותו מקום ושהאתר נפתח בכתובת HTTPS של GitHub Pages.");
+  }
+});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load", ()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+refreshInstallButton();
+
+function init(){words=lists.flat();renderStats();renderMap();$("wordInput").value=words.join("\n")}
+if("speechSynthesis"in window)speechSynthesis.onvoiceschanged=()=>{};
+init();
+</script>
+</body></html>
